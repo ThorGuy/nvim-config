@@ -313,6 +313,11 @@ do
   })
 end
 
+vim.filetype.add({
+  extension = {
+    jbuilder = 'ruby',
+  },
+})
 ---Because most plugins are hosted on GitHub, you can use the helper
 ---function to have less repetition in the following sections.
 ---@param repo string
@@ -516,6 +521,8 @@ do
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
   vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
   vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+  vim.keymap.set('n', '<leader>st', builtin.git_status, { desc = '[S]earch git [st]atus' })
+  vim.keymap.set('n', '<leader>sb', builtin.git_status, { desc = '[S]earch git [b]ranch' })
 
   -- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
   -- If you later switch picker plugins, this is where to update these mappings.
